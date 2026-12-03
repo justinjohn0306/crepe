@@ -3,7 +3,6 @@ from importlib.machinery import SourceFileLoader
 import os
 import sys
 
-import pkg_resources
 from setuptools import setup, find_packages
 
 try:
@@ -70,11 +69,17 @@ setup(
         'Tracker': 'https://github.com/marl/crepe/issues'
     },
     install_requires=[
-        str(requirement)
-        for requirement in pkg_resources.parse_requirements(
-            open(os.path.join(os.path.dirname(__file__), "requirements.txt"))
-        )
+        line.strip()
+        for line in open(os.path.join(os.path.dirname(__file__), "requirements.txt"))
+        if line.strip() and not line.startswith('#')
     ],
+    extras_require={
+        # CUDA wheels exist only for Linux; native Windows/macOS get the CPU build
+        'tf': [
+            'tensorflow[and-cuda]>=2.0.0; sys_platform == "linux"',
+            'tensorflow>=2.0.0; sys_platform != "linux"',
+        ],
+    },
     package_data={
         'crepe': weight_files
     },

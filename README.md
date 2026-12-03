@@ -29,9 +29,8 @@ We kindly request that academic publications making use of CREPE cite the aforem
 CREPE is hosted on PyPI. To install, run the following command in your Python environment:
 
 ```bash
-$ pip install --upgrade tensorflow  # if you don't already have tensorflow >= 2.0.0
-$ pip install crepe
-```
+$ pip install crepe[tf]  # also installs TensorFlow (with CUDA on Linux)
+$ pip install crepe      # if you already have tensorflow >= 2.0.0```
 
 To install the latest version from source clone the repository and from the top-level `crepe` folder call:
 
